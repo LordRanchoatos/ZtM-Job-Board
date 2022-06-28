@@ -39,12 +39,12 @@
     "src/**/*.{js,jsx,ts,tsx,json,css,scss,md}": "npx prettier --write"
   },
   "scripts": {
-    "start": "npm-run-all -p watch-css start-js aggregate-json",
+    "start": "node init && npm-run-all -p watch-css start-js aggregate-json",
     "watch-css": "npm run build-css && sass ./src --watch",
-    "start-js": "react-scripts start",
-    "build": "react-scripts test --no-watchman --watchAll=false && npm-run-all build-css build-js",
-    "build-css": "sass ./src",
-    "build-js": "react-scripts build",
+    "start-js": "node init && react-scripts start",
+    "build": "node init && react-scripts test --no-watchman --watchAll=false && npm-run-all build-css build-js",
+    "build-css": "node init && sass ./src",
+    "build-js": "node init && react-scripts build",
     "postbuild": "mv ./build/favicons/* ./build/ && rm -r ./build/favicons && purgecss --css build/static/css/*.css --content build/static/index.html build/static/js/*.js --output build/static/css",
     "test": "npm-run-all aggregate-json && react-scripts test --env=jsdom",
     "deploy": "gh-pages -d build",
